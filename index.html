@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>COMOREA - Mini-Formation</title>
+<style>
+    /* === Couleurs et typographie === */
+    body {
+        font-family: Arial, sans-serif;
+        margin: 0;
+        padding: 0;
+        background-color: #121212;
+        color: #f5f5f5;
+    }
+    header {
+        background-color: #1c1c1c;
+        color: #f5f5f5;
+        text-align: center;
+        padding: 30px 20px;
+    }
+    header img {
+        max-width: 150px;
+        margin-bottom: 20px;
+    }
+    h1 {
+        font-size: 2.5em;
+        margin: 10px 0;
+        opacity: 0;
+        animation: fadeInDown 1s forwards;
+    }
+    p.header-text {
+        font-size: 1.2em;
+        opacity: 0;
+        animation: fadeInUp 1s forwards;
+        animation-delay: 0.5s;
+    }
+
+    main {
+        max-width: 900px;
+        margin: auto;
+        padding: 40px 20px;
+    }
+
+    /* Modules */
+    .module {
+        background-color: #1f1f1f;
+        padding: 25px;
+        margin: 25px 0;
+        border-radius: 12px;
+        opacity: 0;
+        transform: translateY(30px);
+        transition: all 0.6s ease;
+    }
+    .module.visible {
+        opacity: 1;
+        transform: translateY(0);
+    }
+    h2, h3 {
+        color: #f5f5f5;
+    }
+
+    /* Activités */
+    .activities {
+        display: flex;
+        gap: 20px;
+        flex-wrap: wrap;
+        justify-content: center;
+        margin-top: 40px;
+    }
+    .activity {
+        background-color: #2a2a2a;
+        color: #f5f5f5;
+        padding: 25px;
+        border-radius: 12px;
+        text-align: center;
+        flex: 1 1 200px;
+        cursor: pointer;
+        transition: all 0.3s;
+    }
+    .activity:hover {
+        background-color: #f5f5f5;
+        color: #121212;
+        transform: scale(1.05);
+    }
+
+    /* Footer */
+    footer {
+        text-align: center;
+        padding: 20px;
+        background-color: #1c1c1c;
+        color: #f5f5f5;
+    }
+
+    /* Animations */
+    @keyframes fadeInDown {
+        from { opacity: 0; transform: translateY(-20px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeInUp {
+        from { opacity: 0; transform: translateY(20px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+</style>
+</head>
+<body>
+
+<header>
+    <img src="logo.png" alt="Logo COMOREA">
+    <h1>Débloquez votre potentiel avec COMOREA !</h1>
+    <p class="header-text">30 minutes pour changer votre façon d’apprendre et booster vos compétences !</p>
+</header>
+
+<main>
+    <section class="mini-formation">
+        <h2>Mini-Formation COMOREA – Découverte Express</h2>
+        
+        <div class="module"> 
+            <h3>Module 1 : Introduction à COMOREA</h3>
+            <p>Comprenez l’univers COMOREA et découvrez pourquoi cette formation est différente de tout ce que vous avez vu.</p>
+        </div>
+
+        <div class="module">
+            <h3>Module 2 : Les bases essentielles</h3>
+            <p>Apprenez 3 concepts clés et réalisez des exercices simples pour appliquer ces concepts immédiatement.</p>
+        </div>
+
+        <div class="module">
+            <h3>Module 3 : Mise en action</h3>
+            <p>Petit projet pratique en moins de 30 minutes avec un résultat tangible à montrer ou utiliser.</p>
+        </div>
+
+        <div class="module">
+            <h3>Module 4 : Pourquoi continuer avec COMOREA</h3>
+            <p>Découvrez ce que vous apprendrez dans la formation complète et profitez d’une offre spéciale pour aller beaucoup plus loin.</p>
+        </div>
+
+        <div class="module">
+            <h3>Bonus rapide</h3>
+            <p>Checklist “Succès immédiat” et mini guide PDF récapitulatif pour appliquer les principes dès aujourd’hui.</p>
+        </div>
+    </section>
+
+    <section class="activities">
+        <div class="activity">Bureautique</div>
+        <div class="activity">Programmation</div>
+        <div class="activity">Design</div>
+        <div class="activity">Marketing</div>
+        <div class="activity">Autres compétences</div>
+    </section>
+</main>
+
+<footer>
+    &copy; 2026 COMOREA – Tous droits réservés
+</footer>
+
+<script>
+    // Animation modules au scroll
+    const modules = document.querySelectorAll('.module');
+    window.addEventListener('scroll', () => {
+        const triggerBottom = window.innerHeight * 0.9;
+        modules.forEach(module => {
+            const moduleTop = module.getBoundingClientRect().top;
+            if(moduleTop < triggerBottom){
+                module.classList.add('visible');
+            }
+        });
+    });
+</script>
+
+</body>
+</html>
+ 
